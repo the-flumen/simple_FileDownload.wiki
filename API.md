@@ -1,4 +1,32 @@
 
+
+### 📬 **GET**
+
+- Endpoint : **[GET]**  /fiie?path=`{다운로드 file path}`
+
+- Description: 단일 파일 다운로드
+
+- Request  Example:
+
+```
+ http://13.209.120.222:9991/file?path=/home/ec2-user/fileDownload/nohup.out
+```
+
+
+- Response Header Example:
+
+```
+{
+    "content_type": "application/octet-stream",
+    "content-disposition": attachment; filename="nohup.out"
+}
+```
+- ERROR `404` : 
+    - 없는 파일을 요청한 경우 : File not found
+    - 파일은 존재하나, 오픈이 불가능한 경우 : Could not open file
+    - 파일은 존재하나, 읽는 게 불가능한 경우 : Could not read file
+***
+
 ### 📬 **GET**
 
 - Endpoint : **[GET]**  /fiies?path=`{다운로드 file path1},{다운로드 file path2}`
